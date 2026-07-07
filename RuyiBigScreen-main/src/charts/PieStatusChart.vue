@@ -1,0 +1,57 @@
+<template>
+  <div
+    ref="chartRef"
+    class="chart"
+    data-testid="chart-pie"
+  />
+</template>
+
+<script setup lang="ts">
+import * as echarts from 'echarts'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+
+import type { CategoryDistribution } from '@/types/dashboard'
+import { useElementResize } from '@/utils/resize'
+
+const props = defineProps<{
+  data: CategoryDistribution[]
+}>()
+
+const chartRef = ref<HTMLElement | null>(null)
+let chart: echarts.ECharts | undefined
+
+function renderChart() {
+  if (!chartRef.value) {
+    return
+  }
+
+  chart ??= echarts.init(chartRef.value)
+  chart.setOption({
+    color: ['#3ddc97', '#ecc36b', '#ff8a7a', '#b39ddb'],
+    tooltip: { trigger: 'item' },
+    legend: {
+      bottom: 0,
+      itemWidth: 10,
+      itemHeight: 10,
+      textStyle: { color: '#9cc3b3' },
+    },
+    series: [
+      {
+        name: '分类占比',
+        type: 'pie',
+        radius: ['45%', '68%'],
+        center: ['50%', '45%'],
+        label: { color: '#d6edf7', formatter: '{b}\n{d}%' },
+        labelLine: { lineStyle: { color: '#5c8a73' } },
+        data: props.data,
+      },
+    ],
+  })
+}
+
+onMounted(renderChart)
+watch(() => props.data, renderChart, { deep: true })
+useElementResize(chartRef, () => chart?.resize())
+
+onBeforeUnmount(() => chart?.dispose())
+</script>
