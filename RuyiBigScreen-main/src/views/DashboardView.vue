@@ -27,25 +27,25 @@
       <section class="dashboard-grid">
         <div class="dashboard-grid__side">
           <BasePanel
-            title="访问趋势"
-            tag="Trend"
-          >
-            <LineTrendChart :data="dashboard.trend" />
-          </BasePanel>
-          <BasePanel
             title="分类占比"
             tag="Distribution"
           >
             <PieStatusChart :data="dashboard.categories" />
           </BasePanel>
+          <BasePanel
+            title="能力雷达"
+            tag="Ability"
+          >
+            <RadarAbilityChart :data="dashboard.radar" />
+          </BasePanel>
         </div>
 
         <div class="dashboard-grid__center">
           <BasePanel
-            title="中心态势总览"
-            tag="Overview"
+            title="访问趋势"
+            tag="Trend"
           >
-            <MapOverviewChart :data="dashboard.mapNodes" />
+            <LineTrendChart :data="dashboard.trend" />
           </BasePanel>
         </div>
 
@@ -57,10 +57,10 @@
             <BarRankingChart :data="dashboard.ranking" />
           </BasePanel>
           <BasePanel
-            title="能力雷达"
-            tag="Ability"
+            title="中心态势总览"
+            tag="Overview"
           >
-            <RadarAbilityChart :data="dashboard.radar" />
+            <MapOverviewChart :data="dashboard.mapNodes" />
           </BasePanel>
         </div>
       </section>

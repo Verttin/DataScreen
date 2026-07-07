@@ -253,7 +253,7 @@ select {
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: 26% 1fr 26%;
+  grid-template-columns: 24% 1fr 24%;
   gap: 16px;
   min-height: 0;
 }
@@ -266,7 +266,7 @@ select {
 }
 
 .dashboard-grid__side {
-  grid-template-rows: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .dashboard-grid__center {
@@ -279,10 +279,6 @@ select {
   min-height: 0;
   padding: 14px 16px;
   overflow: hidden;
-}
-
-.dashboard-grid__center .base-panel {
-  min-height: 0;
 }
 
 .base-panel__header {

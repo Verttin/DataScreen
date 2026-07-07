@@ -4,7 +4,7 @@ RuyiBigScreen 是一个教学型数据可视化大屏项目，用 Vue 3、TypeSc
 
 ## 项目预览
 
-![如意数据大屏](docs/screenshots/dashboard-1920x1080.png)
+![如意数据大屏](image/ScreenShot_2026-07-07_234039_927.png)
 
 ## 项目简介
 
@@ -102,7 +102,7 @@ npm run dev
 浏览器访问：
 
 ```text
-http://127.0.0.1:10001/
+http://127.0.0.1:10002/
 ```
 
 ## 常用命令
@@ -151,7 +151,7 @@ npm run screenshot
 默认访问地址：
 
 ```text
-http://127.0.0.1:10001/
+http://127.0.0.1:10002/
 ```
 
 默认输出文件：
